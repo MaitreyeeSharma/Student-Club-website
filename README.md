@@ -1,5 +1,26 @@
 # Student Council Room Allocation System
 
+## Problem
+
+Student clubs can request the same room at overlapping times. Coordinators need to catch collisions before sending requests through three approval stages.
+
+```mermaid
+flowchart LR
+    N0["Club dashboards"] --> N1["Express routes"] --> N2["Mongoose requests"] --> N3["Approval states"]
+```
+
+## Room conflict checker
+
+Enter bookings for one day in 24-hour time. Back-to-back reservations are allowed.
+
+![Room conflict checker running locally with fictional input](review/preview.png)
+
+Download the repository and open [review/index.html](review/index.html) locally. Expand **Edit input records**, change the example JSON and select **Apply changes**. Filter the table to export just the visible rows. This standalone tool processes up to 500 records in memory and has no live connection to the main application.
+
+Run `node review/analysis.test.cjs` from the repository root to check the calculations and input validation with Node.js 22.
+
+## Project overview
+
 An academic full-stack prototype for managing student-club room requests and multi-stage approvals.
 
 ## Implementation
